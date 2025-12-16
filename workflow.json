@@ -1,0 +1,190 @@
+{
+  "workflow_name": "Lyzr Credit Calculator",
+  "version": "1.0",
+  "created_date": "2025-12-16",
+  "architecture_type": "hierarchical_multi_agent",
+  "status": "active",
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "label": "User Submits Problem Statement",
+        "type": "input",
+        "position": { "x": 300, "y": 50 }
+      },
+      {
+        "id": "manager",
+        "label": "Credit Calculator Manager",
+        "type": "agent",
+        "position": { "x": 300, "y": 150 },
+        "agent_id": "69410d0f4659bbff857129fb"
+      },
+      {
+        "id": "problem_analyzer",
+        "label": "Problem Analyzer Agent",
+        "type": "agent",
+        "position": { "x": 50, "y": 300 },
+        "agent_id": "69410cfb3cc5fbe223af923e"
+      },
+      {
+        "id": "architecture_designer",
+        "label": "Architecture Designer Agent",
+        "type": "agent",
+        "position": { "x": 300, "y": 300 },
+        "agent_id": "69410d003cc5fbe223af923f"
+      },
+      {
+        "id": "cost_calculator",
+        "label": "Cost Calculator Agent",
+        "type": "agent",
+        "position": { "x": 550, "y": 300 },
+        "agent_id": "69410d07f82f2b2d3f77d5fd"
+      },
+      {
+        "id": "aggregation",
+        "label": "Aggregation & Analysis",
+        "type": "process",
+        "position": { "x": 300, "y": 450 }
+      },
+      {
+        "id": "output",
+        "label": "Unified Credit Estimate",
+        "type": "output",
+        "position": { "x": 300, "y": 550 }
+      }
+    ],
+    "edges": [
+      { "source": "user_input", "target": "manager", "label": "Submit" },
+      { "source": "manager", "target": "problem_analyzer", "label": "Route: Extract Requirements" },
+      { "source": "manager", "target": "architecture_designer", "label": "Route: Design Architecture" },
+      { "source": "manager", "target": "cost_calculator", "label": "Route: Calculate Costs" },
+      { "source": "problem_analyzer", "target": "aggregation", "label": "Requirements Output" },
+      { "source": "architecture_designer", "target": "aggregation", "label": "Design Output" },
+      { "source": "cost_calculator", "target": "aggregation", "label": "Cost Output" },
+      { "source": "aggregation", "target": "output", "label": "Unified Estimate" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69410d0f4659bbff857129fb",
+      "name": "Credit Calculator Manager",
+      "type": "manager",
+      "description": "Coordinates the analysis pipeline, routes problem statement through sub-agents, and aggregates architecture design with cost calculations into unified estimate",
+      "role": "Analysis Pipeline Coordinator",
+      "goal": "Coordinates the analysis pipeline, routes problem statement through sub-agents, and aggregates architecture design with cost calculations into unified estimate",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Calculate Credits button on Main Screen",
+      "managed_agents": [
+        {
+          "id": "69410cfb3cc5fbe223af923e",
+          "name": "Problem Analyzer Agent",
+          "usage_description": "Extracts technical requirements from problem statements including data sources, integrations, conversation needs, and complexity assessment"
+        },
+        {
+          "id": "69410d003cc5fbe223af923f",
+          "name": "Architecture Designer Agent",
+          "usage_description": "Designs optimal agent architectures with agent count, KB requirements, tool mappings, session patterns, and RAI necessity determination"
+        },
+        {
+          "id": "69410d07f82f2b2d3f77d5fd",
+          "name": "Cost Calculator Agent",
+          "usage_description": "Applies Lyzr pricing model to architecture designs and generates detailed cost breakdowns with monthly estimates and tiered pricing options"
+        }
+      ]
+    },
+    {
+      "agent_id": "69410cfb3cc5fbe223af923e",
+      "name": "Problem Analyzer Agent",
+      "type": "sub_agent",
+      "description": "Interprets natural language problem statements to extract technical requirements including data sources, integrations, conversation needs, and complexity level",
+      "role": "Technical Requirements Analyzer",
+      "goal": "Interprets natural language problem statements to extract technical requirements including data sources, integrations, conversation needs, and complexity level",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)",
+      "parent_manager": "69410d0f4659bbff857129fb",
+      "output_description": "Structured analysis with Extracted Data Sources, Required Integrations, Conversation Requirements, Complexity Assessment, and Special Considerations"
+    },
+    {
+      "agent_id": "69410d003cc5fbe223af923f",
+      "name": "Architecture Designer Agent",
+      "type": "sub_agent",
+      "description": "Designs optimal agent architecture based on analyzed requirements, determining agent count, KB needs, tool requirements, session patterns, and RAI necessity",
+      "role": "Agent Architecture Designer",
+      "goal": "Designs optimal agent architecture based on analyzed requirements, determining agent count, KB needs, tool requirements, session patterns, and RAI necessity",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)",
+      "parent_manager": "69410d0f4659bbff857129fb",
+      "output_description": "Comprehensive architecture design with Agent Count & Types, KB Requirements, Tool & Integration Mapping, Session Patterns, RAI Scope, and Risk Mitigation"
+    },
+    {
+      "agent_id": "69410d07f82f2b2d3f77d5fd",
+      "name": "Cost Calculator Agent",
+      "type": "sub_agent",
+      "description": "Applies Lyzr pricing model to architecture design, calculates per-component costs, estimates monthly usage, and generates detailed cost breakdown with totals",
+      "role": "Cost & Pricing Calculator",
+      "goal": "Applies Lyzr pricing model to architecture design, calculates per-component costs, estimates monthly usage, and generates detailed cost breakdown with totals",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)",
+      "parent_manager": "69410d0f4659bbff857129fb",
+      "output_description": "Detailed cost analysis with Per-Component Breakdown, Monthly Estimates, Tiered Pricing Options, Optimization Recommendations, and Implementation Costs"
+    }
+  ],
+  "integration_points": {
+    "data_sources": "None - All agents operate on natural language understanding",
+    "external_tools": "None configured - Self-contained system",
+    "knowledge_bases": "None - Content-agnostic analysis",
+    "api_integrations": "OpenAI API for gpt-4.1 model access"
+  },
+  "communication_protocol": {
+    "primary_channel": "Sequential agent routing through manager",
+    "data_format": "Natural language structured outputs",
+    "aggregation_method": "Manager combines all sub-agent outputs into unified estimate"
+  },
+  "temperature_strategy": {
+    "problem_analyzer": {
+      "value": 0.4,
+      "purpose": "Balanced interpretation - creative but consistent"
+    },
+    "architecture_designer": {
+      "value": 0.5,
+      "purpose": "Moderate creativity for design variety"
+    },
+    "cost_calculator": {
+      "value": 0.2,
+      "purpose": "Deterministic calculations for accuracy"
+    },
+    "manager": {
+      "value": 0.3,
+      "purpose": "Conservative coordination and aggregation"
+    }
+  },
+  "execution_flow": [
+    "Step 1: User submits problem statement via Main Screen",
+    "Step 2: Manager receives and validates input",
+    "Step 3: Problem Analyzer extracts technical requirements",
+    "Step 4: Architecture Designer creates optimal design",
+    "Step 5: Cost Calculator applies Lyzr pricing model",
+    "Step 6: Manager aggregates all outputs",
+    "Step 7: Unified estimate delivered to user"
+  ],
+  "success_criteria": [
+    "Requirements extraction matches user intent",
+    "Architecture covers all identified requirements",
+    "Cost calculations align with Lyzr pricing model",
+    "Final estimates are professional and actionable",
+    "Complete pipeline executes efficiently"
+  ],
+  "status_summary": "All 4 agents successfully created and configured. Ready for frontend integration and testing."
+}
